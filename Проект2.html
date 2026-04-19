@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект 2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e8a736;
+            --secondary: #64748b;
+            --bg: #faefd9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+   
+        .tree-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+        }
+
+        .tree-node {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tree-node:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .content-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        
+        .term-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            margin: 1rem 0;
+        }
+
+         .subtitle {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+        }   
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .tree-nav { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Коммуникативный аспект культуры речи в сфере IT</h1>
+    <p>Коммуникативный аспект культуры речи в сфере информационных систем и программирования</p>
+</header>
+
+<div class="container">
+    <div id="main-nav">
+    
+    <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">
+        Эффективность профессионального взаимодействия в IT-индустрии напрямую зависит от качества используемых языковых средств. Культура речи здесь выступает как система правил, позволяющая минимизировать информационные потери при передаче знаний от архитектора к разработчику, от тестировщика к программисту или от техподдержки к конечному пользователю.
+    </p>
+    
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('lexics-menu')">1. Функциональные стили в типовых ситуациях IT-отрасли</div>
+        <div class="tree-node" onclick="showSection('terms-menu')">2. Лексические аспекты и точность формулировок</div>
+        <div class="tree-node" onclick="showSection('etiquette-menu')">3. Ограниченная лексика: от истории к сленгу</div>
+        <div class="tree-node" onclick="showSection('trebles')">4. Проблемы использования лексических единиц</div>
+    </div>
+</div>
+
+
+
+<div id="lexics-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>1. Функциональные стили в типовых ситуациях IT-отрасли</h2>
+    <p class="subtitle">Функциональный стиль выбирается исходя из конкретной задачи и аудитории. В сфере высоких технологий выделяются четыре ключевые ситуации.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('lexics-pro')">Научный стиль</div>
+        <div class="tree-node" onclick="showSection('slang')">Официально-деловой стиль</div>
+        <div class="tree-node" onclick="showSection('lang-unit')">Публицистический стиль</div>
+        <div class="tree-node" onclick="showSection('internal-Comms')">Разговорный стиль</div>
+    </div>
+</div>
+
+
+<div id="lexics-pro" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад</span>
+    <h2>Научный стиль</h2>
+    <div class="term-box">
+    Используется при создании спецификаций, описании API и архитектурных паттернов. Его характеризует высокая концентрация терминов, использование безличных конструкций и стремление к логической полноте.
+    </div>
+    <p class="subtitle">​Wiki-системы проекта (Confluence), научные статьи о новых методах сжатия данных или алгоритмах ИИ.</p>
+</div>
+
+
+<div id="slang" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад</span>
+    <h2>Официально-деловой стиль</h2>
+    <div class="term-box">
+    Применяется в юридически значимых документах. Здесь недопустимы метафоры и субъективные оценки.
+    </div>
+    <p class="subtitle">​Например: договоры об уровне оказания услуг (SLA), технические задания (ТЗ) по ГОСТ, должностные инструкции системных администраторов.</p>
+</div>
+
+
+<div id="lang-unit" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад</span>
+    <h2>Публицистический стиль</h2>
+    <div class="term-box">
+    Служит для популяризации технологий и формирования имиджа компании.
+    </div>
+    <p class="subtitle">Статьи на профильных ресурсах, выступления на конференциях (DevConf, HighLoad++), презентации новых программных продуктов для инвесторов.</p>
+</div>
+
+
+<div id="internal-Comms" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад</span>
+    <h2>Разговорный стиль</h2>
+    <div class="term-box">
+    Допускает использование сокращений и эмоциональной окраски, но требует соблюдения этики.
+    </div>
+    <p class="subtitle">​Обсуждение задач в Jira, оперативные сообщения в рабочих мессенджерах, стендап-встречи команды.</p>
+</div>
+
+
+
+<div id="terms-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>2. Лексические аспекты и точность формулировок</h2>
+    <p class="subtitle">Точность выбора слова в IT сопоставима с точностью выбора типа данных в коде. Ошибка в лексическом значении ведет к неверной реализации функционала.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('sinonimi')">Синонимы и контекстуальная точность</div>
+        <div class="tree-node" onclick="showSection('omonimi')">Омонимы и многозначность</div>
+        <div class="tree-node" onclick="showSection('paronimi')">Паронимы в техническом тексте</div>
+    </div>
+</div>
+
+
+<div id="sinonimi" class="content-section">
+    <span class="back-btn" onclick="showSection('terms-menu')">← Назад</span>
+    <h2>Синонимы и контекстуальная точность</h2>
+    <div class="term-box">
+    ​В языке программистов существуют ряды слов, которые кажутся синонимами, но имеют разное семантическое наполнение
+    </div>
+    <p class="subtitle">​Идентификация (распознавание объекта), аутентификация (проверка подлинности), авторизация (проверка прав). Смешение этих понятий в ТЗ ведет к критическим ошибкам в системе безопасности.</p>
+</div>
+
+
+<div id="omonimi" class="content-section">
+    <span class="back-btn" onclick="showSection('terms-menu')">← Назад</span>
+    <h2>Омонимы и многозначность</h2>
+    <div class="term-box">
+    Некоторые слова в IT-контексте полностью меняют свое общелитературное значение
+    </div>
+    <p class="subtitle">Порт: в обычном языке — гавань для кораблей; в IT — программный интерфейс для сетевых соединений или разъем оборудования.
+<br>​Поток: в литературе — движение воды; в программировании — единица выполнения внутри процесса (Thread).</p>
+</div>
+
+
+<div id="paronimi" class="content-section">
+    <span class="back-btn" onclick="showSection('terms-menu')">← Назад</span>
+    <h2>Паронимы в техническом тексте</h2>
+    <div class="term-box">
+    Слова, имеющие сходство в звучании, часто путают в официальной переписке
+    </div>
+    <p class="subtitle">​<b>Эффективный</b> (дающий результат) и 
+<br><b>эффектный</b> (производящий впечатление). 
+<br>Для программного обеспечения важна именно эффективность (алгоритмическая сложность), а не эффектность интерфейса.</p>
+</div>
+
+
+
+    <div id="etiquette-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>3. Ограниченная лексика: от истории к сленгу</h2>
+    <p class="subtitle">​Профессиональный язык айтишника динамичен и включает в себя пласты слов, не входящих в общелитературный канон.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('etiquette-formulas')">Историзмы и архаизмы</div>
+        <div class="tree-node" onclick="showSection('etiquette-opensource')">Неологизмы и заимствования</div>
+    </div>
+    <div class="tree-node" onclick="showSection('prof-warg')">Профессионализмы и жаргонизмы</div>
+</div>
+
+
+<div id="etiquette-formulas" class="content-section">
+    <span class="back-btn" onclick="showSection('etiquette-menu')">← Назад</span>
+    <h2>Историзмы и архаизмы</h2>
+    <div class="term-box">
+    К ним относятся названия технологий, вышедших из употребления. Их знание необходимо для работы с «легаси-кодом» (старым кодом) и архивными системами.
+    </div>
+    <p class="subtitle">Примеры: Магнитная лента, сопроцессор, флоппи-диск, LPT-порт.</p>
+</div>
+
+
+<div id="etiquette-opensource" class="content-section">
+    <span class="back-btn" onclick="showSection('etiquette-menu')">← Назад</span>
+    <h2>Неологизмы и заимствования</h2>
+    <div class="term-box">
+    Поскольку большинство технологий зарождается в англоязычной среде, русский IT-язык постоянно пополняется заимствованиями, которые проходят стадию неологизмов.
+</div>
+<p class="subtitle">Примеры: Фреймворк, контейнеризация, обфускация, деплоймент.</p>
+</div>
+
+
+<div id="prof-warg" class="content-section">
+    <span class="back-btn" onclick="showSection('etiquette-menu')">← Назад</span>
+    <h2>Профессионализмы и жаргонизмы</h2>
+    <p class="subtitle">Это наиболее экспрессивный пласт лексики.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('proofes')">Профессионализмы</div>
+        <div class="tree-node" onclick="showSection('wargonizmi')">Жаргонизмы</div>
+    </div>
+</div>
+
+    <div id="proofes" class="content-section">
+    <span class="back-btn" onclick="showSection('prof-warg')">← Назад</span>
+    <h2>Профессионализмы</h2>
+    <div class="term-box">
+     Полуофициальные термины: форкнуть (создать копию репозитория), коммитить (сохранять изменения), рефакторинг (переработка структуры кода).
+    </div>  
+</div>
+
+<div id="wargonizmi" class="content-section">
+    <span class="back-btn" onclick="showSection('prof-warg')">← Назад</span>
+    <h2>Жаргонизмы</h2>
+    <div class="term-box">
+Костыль — неэффективное, временное решение проблемы в коде.
+<br>​Велосипед — написание собственного решения, когда уже существует стандартное.
+<br>​Пых — сленговое название языка программирования PHP.
+<br>​Кирпич — устройство, вышедшее из строя и не подлежащее программному восстановлению.
+    </div>  
+</div>
+
+
+
+    <div id="trebles" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад</span>
+    <h2>Проблемы использования лексических единиц</h2>
+    <p class="subtitle">Основная проблема коммуникативного аспекта в IT — избыточное использование жаргона при общении с внешним миром.</p>
+    <div class="term-box">
+        <b>Барьер непонимания</b>: когда разработчик объясняет клиенту проблему фразой «у нас отвалился фронт из-за кривого апи», он нарушает нормы культуры речи. Правильный вариант: «Пользовательский интерфейс временно недоступен по причине ошибки взаимодействия с серверной частью».
+<br><b>Засорение речи</b>: чрезмерное использование англицизмов там, где есть адекватные русские аналоги (например, «аппрувнуть» вместо «одобрить»), может негативно восприниматься в официальной документации.
+</div>
+        
+
+
+<script>
+    function showSection(id) {
+        document.getElementById('main-nav').style.display = 'none';
+ 
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById('main-nav').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
